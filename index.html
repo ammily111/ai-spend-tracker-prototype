@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AI Spend Tracker — Home</title>
-<style>html,body{margin:0;background:#0d0d0f}#stage{min-height:100vh;display:flex;align-items:center;justify-content:center}#root{width:390px;height:844px;position:relative;overflow:hidden;border-radius:44px;box-shadow:0 30px 80px rgba(0,0,0,.5)}@media (max-width:500px){#stage{display:block}#root{border-radius:0;box-shadow:none;transform-origin:0 0}}</style>
+<style>html,body{margin:0;background:#0d0d0f;overflow:hidden;height:100%}#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}#root{width:390px;height:844px;flex:none;position:relative;overflow:hidden;border-radius:44px;box-shadow:0 30px 80px rgba(0,0,0,.5)}body.m #root{border-radius:0;box-shadow:none}</style>
 
 <link href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@600&amp;family=Instrument+Serif&amp;family=Blinker:wght@600&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
 <style>
@@ -38,7 +38,7 @@ html,body{margin:0;min-height:100%}
 <script src="preact.umd.js"></script><script src="runtime.js"></script>
 </head><body><div id="stage"><div id="root"></div></div>
 <template id="T">
-<div style="--a1:{{acc_a1}};--a1r:{{acc_a1r}};--a2:{{acc_a2}};--a3:{{acc_a3}};--a4:{{acc_a4}};--f1:{{acc_f1}};--f2:{{acc_f2}};--f3:{{acc_f3}};--f4:{{acc_f4}};--f5:{{acc_f5}};--c1:{{acc_c1}};--c2:{{acc_c2}};min-height:100vh;width:100%;display:flex;align-items:center;justify-content:center;background:#141414" class="{{accClass}}">
+<div style="--a1:{{acc_a1}};--a1r:{{acc_a1r}};--a2:{{acc_a2}};--a3:{{acc_a3}};--a4:{{acc_a4}};--f1:{{acc_f1}};--f2:{{acc_f2}};--f3:{{acc_f3}};--f4:{{acc_f4}};--f5:{{acc_f5}};--c1:{{acc_c1}};--c2:{{acc_c2}};position:relative;width:390px;height:844px" class="{{accClass}}">
 <div onClick="{{tap}}" style="position:relative;width:390px;height:844px;overflow:hidden;flex-shrink:0;background:{{bg}}">
     <img src="{{im0}}" alt="" data-s="total" width="390" height="844" draggable="false" class="hx-st" style="opacity:{{op_total}}">
     <img src="{{im1}}" alt="" data-s="default" width="390" height="844" draggable="false" class="hx-st" style="opacity:{{op_default}}">

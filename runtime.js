@@ -84,13 +84,30 @@
   function draw() {
     var vals = comp.renderVals();
     render(h(Fragment, null, kids(tpl.content, vals)), root);
+    if (window.__fitReady) paintBack(document.body.classList.contains('m'));
   }
 
   function fit() {
-    var s = Math.min(window.innerWidth / 390, window.innerHeight / 844, 1);
-    root.style.transform = s < 1 ? 'scale(' + s + ')' : '';
-    root.style.transformOrigin = window.innerWidth <= 500 ? '0 0' : 'center center';
-    if (window.innerWidth <= 500) { root.parentNode.style.height = (844 * s) + 'px'; }
+    var vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+    var vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    var mobile = vw <= 600;
+    document.body.classList.toggle('m', mobile);
+    var s = Math.min(vw / 390, vh / 844);
+    if (!mobile) s = Math.min(s * 0.94, 1);
+    root.style.transform = 'scale(' + s + ')';
+    root.style.margin = (-844 * (1 - s) / 2) + 'px ' + (-390 * (1 - s) / 2) + 'px';
+    paintBack(mobile);
+  }
+  function paintBack(mobile) {
+    var el = root.firstElementChild, cs;
+    while (el) {
+      cs = getComputedStyle(el);
+      if (cs.backgroundImage !== 'none' || cs.backgroundColor !== 'rgba(0, 0, 0, 0)') break;
+      el = el.firstElementChild;
+    }
+    var st = document.getElementById('stage');
+    if (mobile && el) { st.style.backgroundImage = cs.backgroundImage; st.style.backgroundColor = cs.backgroundColor; st.style.backgroundSize = '100% 100%'; }
+    else { st.style.backgroundImage = ''; st.style.backgroundColor = ''; }
   }
 
   window.DCRun = function (Component) {
@@ -100,7 +117,8 @@
     if (!comp.state) comp.state = {};
     draw();
     if (comp.componentDidMount) comp.componentDidMount();
-    fit();
+    window.__fitReady = true; fit();
     window.addEventListener('resize', fit);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', fit);
   };
 })();
